@@ -1,0 +1,86 @@
+import 'package:flutter/material.dart';
+
+import '../features/home/screen/home_screen.dart';
+import '../features/profile/screen/profile_screen.dart';
+import '../features/post/screen/create_post_screen.dart';
+import 'app_colors.dart';
+import 'lifehub_bottom_navbar.dart';
+
+class BottomNavbarPage extends StatefulWidget {
+  const BottomNavbarPage({super.key});
+
+  @override
+  State<BottomNavbarPage> createState() => _BottomNavbarPageState();
+}
+
+class _BottomNavbarPageState extends State<BottomNavbarPage> {
+  int _currentIndex = 0;
+
+  // ignore: unused_field
+  static final List<Widget> _widgetPages = [
+    HomeScreen(key: UniqueKey()),
+    SizedBox(),
+    _PlaceholderPage(title: 'Notifications'),
+    ProfileScreen(),
+  ];
+
+  void _onItemTapped(int index) async {
+    if (index == 1) {
+      final result = await Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => const CreatePostScreen()),
+      );
+
+      if (result == true) {
+        setState(() {
+          _currentIndex = 0; // กลับหน้า Home
+        });
+      }
+
+      return;
+    }
+
+    setState(() {
+      _currentIndex = index;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final pages = [
+      HomeScreen(key: UniqueKey()),
+      const SizedBox(),
+      const _PlaceholderPage(title: 'Notifications'),
+      const ProfileScreen(),
+    ];
+    return Scaffold(
+      body: pages[_currentIndex],
+      bottomNavigationBar: LifehubBottomNavbar(
+        currentIndex: _currentIndex,
+        onTap: _onItemTapped,
+        backgroundColor: AppColors.primaryOrange,
+        selectedColor: Colors.blue,
+        unselectedColor: Colors.black,
+      ),
+    );
+  }
+}
+
+class _PlaceholderPage extends StatelessWidget {
+  final String title;
+
+  const _PlaceholderPage({required this.title});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.backgroundWhite,
+      body: Center(
+        child: Text(
+          title,
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+        ),
+      ),
+    );
+  }
+}
