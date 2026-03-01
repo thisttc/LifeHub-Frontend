@@ -62,7 +62,7 @@ class PostApi {
 
     if (response.statusCode == 200) {
       final decoded = jsonDecode(response.body);
-      return decoded['liked'] ?? false; // คืนค่ากลับมาว่าตอนนี้สถานะคือ Liked (true) หรือ Unliked (false)
+      return decoded['liked'] ?? false;
     } else {
       throw Exception("Toggle like failed");
     }

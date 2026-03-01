@@ -16,10 +16,10 @@ class BottomNavbarPage extends StatefulWidget {
 class _BottomNavbarPageState extends State<BottomNavbarPage> {
   int _currentIndex = 0;
 
-  // ignore: unused_field
-  static final List<Widget> _widgetPages = [
-    HomeScreen(key: UniqueKey()),
-    SizedBox(),
+  // 1. นำ pages ออกมาไว้นอกฟังก์ชัน build และเอา UniqueKey() ออก
+  final List<Widget> _pages = const [
+    HomeScreen(), // ไม่ต้องใช้ UniqueKey() แล้ว
+    SizedBox(), // เป็นช่องว่างสำหรับปุ่มตรงกลาง
     _PlaceholderPage(title: 'Notifications'),
     ProfileScreen(),
   ];
@@ -36,7 +36,6 @@ class _BottomNavbarPageState extends State<BottomNavbarPage> {
           _currentIndex = 0; // กลับหน้า Home
         });
       }
-
       return;
     }
 
@@ -47,14 +46,12 @@ class _BottomNavbarPageState extends State<BottomNavbarPage> {
 
   @override
   Widget build(BuildContext context) {
-    final pages = [
-      HomeScreen(key: UniqueKey()),
-      const SizedBox(),
-      const _PlaceholderPage(title: 'Notifications'),
-      const ProfileScreen(),
-    ];
     return Scaffold(
-      body: pages[_currentIndex],
+      // 2. ใช้ IndexedStack เพื่อเก็บสถานะของแต่ละหน้าไว้ในหน่วยความจำ
+      body: IndexedStack(
+        index: _currentIndex,
+        children: _pages,
+      ),
       bottomNavigationBar: LifehubBottomNavbar(
         currentIndex: _currentIndex,
         onTap: _onItemTapped,

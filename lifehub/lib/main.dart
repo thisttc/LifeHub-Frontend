@@ -5,6 +5,8 @@ import 'features/auth/screen/forgetpass_screen.dart';
 import 'features/auth/screen/login_screen.dart';
 import 'features/auth/screen/register_screen.dart';
 import 'features/auth/screen/resetpass_screen.dart';
+import 'features/post/screen/post_detail_screen.dart';
+import 'models/post_model.dart';
 
 void main() {
   runApp(const MyApp());
@@ -28,6 +30,13 @@ final GoRouter _router = GoRouter(
     GoRoute(
       path: '/resetpass',
       builder: (context, state) => const ResetpassScreen(),
+    ),
+    GoRoute(
+      path: '/post-detail',
+      builder: (context, state) {
+        final post = state.extra as Post;
+        return PostDetailScreen(post: post);
+      },
     ),
   ],
 );

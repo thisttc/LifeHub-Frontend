@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-
+import 'package:go_router/go_router.dart';
 import '../../../components/app_colors.dart';
 import '../../../components/category_pill_button.dart';
 import '../../../components/feed_card.dart';
@@ -34,8 +34,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _handleLike(Post post) async {
     setState(() {
-      post.isLiked = !post.isLiked; 
-      post.likeCount += post.isLiked ? 1 : -1; 
+      post.isLiked = !post.isLiked;
+      post.likeCount += post.isLiked ? 1 : -1;
     });
 
     try {
@@ -113,62 +113,76 @@ class _HomeScreenState extends State<HomeScreen> {
                       separatorBuilder: (_, __) => const SizedBox(height: 16),
                       itemBuilder: (context, index) {
                         final post = posts[index];
-                        return FeedCard(
-                          height: 260,
-                          backgroundColor: Colors.black,
-                          isLiked: post.isLiked,
-                          likeCount: post.likeCount,
-                          commentCount: post.commentCount,
-                      
-                          onLikePressed: () => _handleLike(post),
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(16),
-                            child: Stack(
-                              fit: StackFit.expand,
-                              children: [
-                                Image.network(
-                                  post.imageUrl,
-                                  fit: BoxFit.cover,
-                                  errorBuilder: (context, error, stackTrace) {
-                                    return Container(
-                                      color: Colors.grey,
-                                      child: const Center(
-                                        child: Icon(Icons.broken_image),
+                        return GestureDetector(
+                          onTap: () {
+                            context.push('/post-detail', extra: post).then((_) {
+                              setState(() {});
+                            });
+                          },
+                          child: FeedCard(
+                            height: 260,
+                            backgroundColor: Colors.black,
+                            isLiked: post.isLiked,
+                            likeCount: post.likeCount,
+                            commentCount: post.commentCount,
+
+                            onLikePressed: () => _handleLike(post),
+                            onCommentPressed: () {
+                              context.push('/post-detail', extra: post).then((
+                                _,
+                              ) {
+                                setState(() {});
+                              });
+                            },
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(16),
+                              child: Stack(
+                                fit: StackFit.expand,
+                                children: [
+                                  Image.network(
+                                    post.imageUrl,
+                                    fit: BoxFit.cover,
+                                    errorBuilder: (context, error, stackTrace) {
+                                      return Container(
+                                        color: Colors.grey,
+                                        child: const Center(
+                                          child: Icon(Icons.broken_image),
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                  Container(
+                                    decoration: const BoxDecoration(
+                                      gradient: LinearGradient(
+                                        begin: Alignment.bottomCenter,
+                                        end: Alignment.topCenter,
+                                        colors: [
+                                          Colors.black87,
+                                          Colors.transparent,
+                                        ],
                                       ),
-                                    );
-                                  },
-                                ),
-                                Container(
-                                  decoration: const BoxDecoration(
-                                    gradient: LinearGradient(
-                                      begin: Alignment.bottomCenter,
-                                      end: Alignment.topCenter,
-                                      colors: [
-                                        Colors.black87,
-                                        Colors.transparent,
+                                    ),
+                                  ),
+                                  Positioned(
+                                    bottom: 15,
+                                    left: 52,
+                                    right: 12,
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          post.username,
+                                          style: const TextStyle(
+                                            color: Colors.white,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
                                       ],
                                     ),
                                   ),
-                                ),
-                                Positioned(
-                                  bottom: 15,
-                                  left: 52,
-                                  right: 12,
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        post.username,
-                                        style: const TextStyle(
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
                         );
